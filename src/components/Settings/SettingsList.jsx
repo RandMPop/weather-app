@@ -2,8 +2,20 @@ import "./SettingsList.css";
 import arrowLeft from "../../assets/icons/arrow-left.svg";
 import chevronRight from "../../assets/icons/chevron-right.svg";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { SettingsContext } from "../../context/SettingsContext";
 
 function SettingsList() {
+
+    const { settings, setSettings } = useContext (SettingsContext);
+
+    function changeTemperature (value){
+        setSettings(prev => ({
+            ...prev,
+            temperature: value
+        }));
+    }
+
     return (
         <>
             <div className="settings_list__container">
@@ -16,11 +28,23 @@ function SettingsList() {
                         <h2 className="settings_list__name">Температура</h2>
                         <div className="settings_list__options">
                             <label>
-                                <input type="radio" name="temperature" value="celsius" defaultChecked />
+                                <input 
+                                    type="radio"
+                                    name="temperature"
+                                    value="celsius"
+                                    checked={settings.temperature === "celsius"}
+                                    onchange={()=> changeTemperature("celsius")}
+                                    />
                                 Цельсий (°C)
                             </label>
                             <label>
-                                <input type="radio" name="temperature" value="celsius" />
+                                <input
+                                    type="radio"
+                                    name="temperature"
+                                    value="celsius"
+                                    checked={settings.temperature === "fahrenheit"}
+                                    onChange={() => changeTemperature("fahrenheit")} 
+                                    />
                                 Фаренгейт (°F)
                             </label>
                         </div>
@@ -29,7 +53,7 @@ function SettingsList() {
                         <h2 className="settings_list__name">Скорость ветра</h2>
                         <div className="settings_list__options">
                             <label>
-                                <input type="radio" name="wind" value="mps" defaultChecked />
+                                <input type="radio" name="wind" value="mps"  />
                                 м/с
                             </label>
                             <label>
@@ -47,27 +71,10 @@ function SettingsList() {
                         </div>
                     </div>
                     <div className="settings_list__param">
-                        <h2 className="settings_list__name">Атмосферное давление</h2>
-                        <div className="settings_list__options">
-                            <label>
-                                <input type="radio" name="pressure" value="mmHg" defaultChecked />
-                                мм рт. ст.
-                            </label>
-                            <label>
-                                <input type="radio" name="pressure" value="hPa" />
-                                гПа
-                            </label>
-                            <label>
-                                <input type="radio" name="pressure" value="bar" />
-                                бар
-                            </label>
-                        </div>
-                    </div>
-                    <div className="settings_list__param">
                         <h2 className="settings_list__name">Осадки</h2>
                         <div className="settings_list__options">
                             <label>
-                                <input type="radio" name="precipitation" value="mm" defaultChecked />
+                                <input type="radio" name="precipitation" value="mm" />
                                 мм
                             </label>
                             <label>
@@ -84,7 +91,7 @@ function SettingsList() {
                     <div className="settings_list__param">
                         <div className="settings_list__options">
                             <label>
-                                <input type="radio" name="language" value="russian" defaultChecked />
+                                <input type="radio" name="language" value="russian" />
                                 Русский
                             </label>
                             <label>
